@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Menu (100% Eggless) — The Green Cakes</title>
+  <meta name="description" content="Explore The Green Cakes 100% eggless dessert catalogue: Bento Cakes (₹250), Chocolate Cake (₹400), Chocolate Truffle (₹550), and ₹350 ½ kg flavours.">
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to menu</a>
+
+  <main id="mainContent">
+    <section class="page-hero section--blush">
+      <div class="container">
+        <span class="pill-tag pill-tag--green"><span class="pure-veg-dot"></span> 100% Eggless · Freshly Baked To Order</span>
+        <h1>The Patisserie <span class="italic-accent">Menu</span></h1>
+        <p class="page-hero__lead">
+          Every sponge, truffle glaze, and bento box is baked 100% eggless in our Kanpur cloud kitchen only after your order arrives. Pick a Bento Cake in any of our seven flavours, or choose an individual ½ kg signature cake.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="menu-toolbar">
+          <div class="filter-pills" role="tablist" aria-label="Filter menu categories">
+            <button type="button" class="filter-pill is-active" data-menu-filter="all">All Eggless Cakes</button>
+            <button type="button" class="filter-pill" data-menu-filter="bento">Bento Cakes (₹250)</button>
+            <button type="button" class="filter-pill" data-menu-filter="chocolate">Chocolate Collection</button>
+            <button type="button" class="filter-pill" data-menu-filter="fruit">Fruit Flavours (₹350)</button>
+            <button type="button" class="filter-pill" data-menu-filter="classic">Classic Nostalgia (₹350)</button>
+            <a href="custom-cake.html?inspo=starry-night" class="filter-pill">★ Starry Night Cake</a>
+          </div>
+
+          <div class="search-box">
+            <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);">🔍</span>
+            <input type="search" id="menuSearchInput" placeholder="Search flavour (e.g. Truffle, Bento)..." aria-label="Search desserts">
+          </div>
+        </div>
+
+        <!-- Featured Bento Spotlight with All-Flavour Picker -->
+        <div id="bentoSpotlightHost"></div>
+
+        <!-- Varied Editorial Product Grid -->
+        <div class="editorial-menu-grid" id="menuEditorialGrid"></div>
+
+        <!-- Seasonal & Custom Signature Creations Grid -->
+        <div style="margin-top:46px;">
+          <span class="eyebrow"><span class="pure-veg-dot"></span> Seasonal & Custom Signature Cakes</span>
+          <h2 style="font-size:clamp(1.75rem,3vw,2.5rem);margin:8px 0 20px;">Freshly Baked <span class="italic-accent">Special Editions</span></h2>
+          <div class="editorial-menu-grid" id="menuCustomCardsGrid"></div>
+        </div>
+
+        <!-- Ribbon-Tied Dessert Tub Gift Box (Tiny Cupcakes) -->
+        <article class="bento-spotlight reveal is-visible" style="margin-top:34px;background:linear-gradient(135deg,var(--bg-blush) 0%,var(--bg-pistachio) 100%);">
+          <div class="bento-spotlight__img">
+            <img src="assets/images/Cupcake.jpeg" alt="The Green Cakes ribbon-tied dessert tub gift box with tiny cupcake tubs and wooden spoon" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;">
+          </div>
+          <div>
+            <span class="pill-tag pill-tag--green"><span class="pure-veg-dot"></span> 100% Eggless Party & Gift Box</span>
+            <h2 style="font-size:clamp(1.75rem,3vw,2.4rem);margin:12px 0 8px;">Dessert Tub Gift Box (Tiny Cupcake Tubs)</h2>
+            <p style="color:var(--ink-secondary);margin:0 0 14px;">
+              A keepsake box of five miniature 100% eggless dessert tubs — cookies & cream, chocolate truffle drizzle, cherry-vanilla swirl, rainbow sprinkles, and golden pearls — tied with satin pink ribbons and served with a wooden spoon.
+            </p>
+            <p class="handwritten" style="margin:0 0 16px;">Custom gift box pricing confirmed directly by our team on WhatsApp ✨</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="https://wa.me/919555166115?text=Hello%20The%20Green%20Cakes!%20I%20would%20like%20to%20inquire%20about%20the%20Ribbon-Tied%20Dessert%20Tub%20Gift%20Box%20(Tiny%20Cupcakes)." target="_blank" rel="noopener noreferrer" class="btn btn--green">Order Gift Box on WhatsApp 💬</a>
+              <a href="custom-cake.html?inspo=cupcake-tub-box" class="btn btn--outline">Customise Flavours →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--butter">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;">
+          <div>
+            <span class="eyebrow">Custom & Theme Showcase</span>
+            <h2 style="font-size:clamp(1.8rem,3.5vw,2.7rem);margin-top:8px;">Want a <span class="italic-accent">custom design?</span></h2>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn--outline btn--sm" data-open-journal>Read Recipe Journal 📖</button>
+            <a href="custom-cake.html" class="btn btn--primary btn--sm">Design Custom Cake →</a>
+          </div>
+        </div>
+
+        <div class="h-scroll-reel" id="menuCustomShowcase"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/basket.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

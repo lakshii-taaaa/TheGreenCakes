@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Love Letters — The Green Cakes</title>
+  <meta name="description" content="Open genuine WhatsApp love letters and customer reviews from happy celebrations baked by The Green Cakes in Kanpur.">
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to customer love letters</a>
+
+  <main id="mainContent">
+    <section class="page-hero section--blush">
+      <div class="container">
+        <span class="pill-tag pill-tag--green"><span class="pure-veg-dot"></span> 100% Genuine WhatsApp Love Notes</span>
+        <h1>The Love Letter <span class="italic-accent">Archive</span></h1>
+        <p class="page-hero__lead">
+          Every review below is transcribed verbatim from actual customer WhatsApp messages sent to The Green Cakes. Click any envelope to unfold the letter, switch to Postcard View, or inspect the original screenshot.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="menu-toolbar">
+          <div class="filter-pills">
+            <button type="button" class="filter-pill is-active" data-rev-filter="all">All 7 Love Letters</button>
+            <button type="button" class="filter-pill" data-rev-filter="custom">Custom Creations</button>
+            <button type="button" class="filter-pill" data-rev-filter="repeat">Repeat Favourites</button>
+          </div>
+          <span class="handwritten">Click any envelope below to open 💌</span>
+        </div>
+
+        <!-- Opened Letter Stage -->
+        <div id="openedLetterStage" style="margin-bottom:28px;"></div>
+
+        <!-- Paper Tabletop with Envelopes -->
+        <div class="letters-tabletop">
+          <div class="envelopes-grid" id="envelopesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moderated Review Submission -->
+    <section class="section section--pistachio">
+      <div class="container" style="max-width:760px;">
+        <div class="scrapbook-note">
+          <span class="eyebrow">Share Your Slice Story · Moderated Archive</span>
+          <h2 style="font-size:2rem;margin:8px 0 10px;">Send Us a <span class="italic-accent">Love Note</span></h2>
+          <p style="color:var(--ink-secondary);font-size:0.95rem;">
+            To keep our Love Letter Archive 100% authentic, submitted notes are sent to Ananya & Ritu via WhatsApp and verified before being added to the website.
+          </p>
+          <form id="submitReviewForm">
+            <div class="form-field">
+              <label for="revCustName">Your Name *</label>
+              <input type="text" id="revCustName" required placeholder="e.g., Your Name">
+            </div>
+            <div class="form-field">
+              <label for="revCakeOrdered">Cake or Flavour Ordered</label>
+              <input type="text" id="revCakeOrdered" placeholder="e.g., Bento Chocolate Truffle">
+            </div>
+            <div class="form-field">
+              <label for="revCustNote">Your Review *</label>
+              <textarea id="revCustNote" rows="3" required placeholder="Tell us how the cake tasted and looked..."></textarea>
+            </div>
+            <button type="submit" class="btn btn--green" style="margin-top:16px;">Send Review for Moderation via WhatsApp 💬</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Original WhatsApp Screenshot Modal -->
+  <div class="tgc-modal" id="screenshotModal" aria-hidden="true">
+    <div class="tgc-modal__dialog" style="max-width:460px;text-align:center;">
+      <button type="button" class="icon-btn tgc-modal__close" id="closeScreenshotModal" aria-label="Close screenshot">✕</button>
+      <p id="screenshotModalCap" style="font-weight:700;margin:0 0 12px;"></p>
+      <img id="screenshotModalImg" src="" alt="Original WhatsApp customer review screenshot" style="margin:0 auto;max-height:70vh;border-radius:14px;border:1px solid var(--border-soft);">
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/basket.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/reviews.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Counter & Sweet Receipt — The Green Cakes</title>
+  <meta name="description" content="Review your 100% eggless bakery basket, send your complete order on WhatsApp, and print or download your Sweet Receipt PDF.">
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- jsPDF for clean Sweet Receipt PDF download (graceful print fallback if offline) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to order counter</a>
+
+  <main id="mainContent">
+    <section class="page-hero section--butter">
+      <div class="container">
+        <span class="pill-tag pill-tag--green"><span class="pure-veg-dot"></span> Digital Bakery Counter</span>
+        <h1>Order Summary & <span class="italic-accent">Sweet Receipt</span></h1>
+        <p class="page-hero__lead">
+          Review your 100% eggless cakes, fill in your preferred pickup slot in Kanpur, send your formatted order directly on WhatsApp, and print a charming bakery ticket.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--ivory">
+      <div class="container order-layout">
+        <!-- LEFT: BASKET & CUSTOMER DETAILS -->
+        <div style="display:flex;flex-direction:column;gap:22px;">
+          <div class="cakestand-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+              <h2 style="font-size:1.7rem;">Your Cake Basket</h2>
+              <button type="button" class="btn btn--outline btn--sm" id="clearBasketBtn">Clear Box</button>
+            </div>
+            <div id="orderItemsHost" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px dashed var(--border-strong);">
+              <div>
+                <strong>Estimated Order Total</strong>
+                <div style="font-size:0.78rem;color:var(--ink-muted);">100% Eggless · Pickup at Sirki Mohal</div>
+              </div>
+              <span class="cakestand-price" id="orderGrandTotal" style="margin:0;">₹0</span>
+            </div>
+          </div>
+
+          <div class="cakestand-panel">
+            <span class="eyebrow">Customer & Pickup Information</span>
+            <h2 style="font-size:1.6rem;margin:6px 0 8px;">Pickup Details</h2>
+            <div class="form-field">
+              <label for="custName">Your Name *</label>
+              <input type="text" id="custName" required placeholder="e.g., Your Full Name">
+            </div>
+            <div class="form-field">
+              <label for="custPhone">Mobile Number *</label>
+              <input type="tel" id="custPhone" required placeholder="10-digit mobile number">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="form-field">
+                <label for="custPickupDate">Preferred Pickup Date</label>
+                <input type="date" id="custPickupDate">
+              </div>
+              <div class="form-field">
+                <label for="custPickupTime">Preferred Pickup Time</label>
+                <input type="time" id="custPickupTime">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="custInstructions">Additional Instructions</label>
+              <textarea id="custInstructions" rows="2" placeholder="Any cake message, candle request, or colour note..."></textarea>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">
+              <button type="button" class="btn btn--green" id="sendOrderWhatsAppBtn">Send My Order on WhatsApp 💬</button>
+              <button type="button" class="btn btn--primary" id="printSweetReceiptBtn">Print My Sweet Receipt 🧾</button>
+            </div>
+
+            <div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg-butter);border:1px dashed var(--caramel);font-size:0.84rem;">
+              <strong>Important:</strong> Opening WhatsApp sends your order request to <strong>+91 9555166115</strong>, and does <strong>not</strong> automatically confirm an order. Your order is confirmed only after The Green Cakes team acknowledges it.
+            </div>
+          </div>
+
+          <!-- THANK-YOU CARD (Revealed after WhatsApp order click) -->
+          <div class="scrapbook-note" id="orderThankYouCard" hidden style="background:var(--bg-blush);border-color:var(--berry);">
+            <span class="eyebrow">Thank-You Card 💌</span>
+            <h3 style="font-size:1.75rem;margin:8px 0;">Thank you for choosing The Green Cakes!</h3>
+            <p class="handwritten" style="margin:0 0 8px;">Your WhatsApp order message is ready — Ananya & Ritu will reply shortly to confirm your baking slot.</p>
+          </div>
+        </div>
+
+        <!-- RIGHT: THE LITTLE RECEIPT PRINTER -->
+        <aside class="receipt-printer-shell">
+          <span class="eyebrow">Vintage Bakery Printer</span>
+          <h2 style="font-size:1.65rem;margin:6px 0 12px;">The Little <span class="italic-accent">Receipt Printer</span></h2>
+
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.84rem;color:var(--ink-secondary);margin-bottom:14px;cursor:pointer;">
+            <input type="checkbox" id="printerSoundToggle"> Enable subtle printer tick sound
+          </label>
+
+          <div class="printer-head" id="printerHead">
+            <span style="font-size:0.78rem;letter-spacing:0.12em;font-weight:700;">TGC · THERMAL COUNTER</span>
+            <span class="printer-led" id="printerLed" aria-label="Printer status LED"></span>
+          </div>
+          <div class="printer-slot"></div>
+
+          <div class="paper-receipt" id="receiptPrintable">
+            <div style="text-align:center;">
+              <img src="assets/images/logo.jpeg" alt="The Green Cakes logo" style="width:48px;height:48px;border-radius:50%;margin:0 auto 6px;border:1.5px solid #D4336A;">
+              <strong style="font-size:0.95rem;">THE GREEN CAKES</strong><br>
+              <span>100% Eggless Cloud Patisserie</span><br>
+              <span>29/46 Sirki Mohal, near Kamla Tower, Kanpur</span><br>
+              <span>WhatsApp: +91 9555166115</span>
+            </div>
+
+            <div class="receipt-divider"></div>
+            <div style="text-align:center;font-weight:700;">ESTIMATED ORDER REQUEST</div>
+            <div style="text-align:center;font-size:0.72rem;">(Not a paid invoice · Pending bakery confirmation)</div>
+            <div class="receipt-divider"></div>
+
+            <div class="receipt-line"><span>Ref:</span><span id="recRef">TGC-0001</span></div>
+            <div class="receipt-line"><span>Date:</span><span id="recDate">—</span></div>
+            <div class="receipt-line"><span>Customer:</span><span id="recCustomer">Guest</span></div>
+            <div class="receipt-line"><span>Pickup:</span><span id="recPickup">TBD</span></div>
+
+            <div class="receipt-divider"></div>
+            <div id="receiptLinesHost"></div>
+            <div class="receipt-divider"></div>
+
+            <div class="receipt-line" style="font-weight:700;font-size:0.95rem;">
+              <span>ESTIMATED TOTAL</span>
+              <span id="recTotal">₹0</span>
+            </div>
+
+            <div class="receipt-divider"></div>
+            <p style="text-align:center;margin:8px 0 10px;line-height:1.4;">
+              Thank you for making our little bakery part of your special day.
+            </p>
+            <div style="text-align:center;">
+              <span style="display:inline-block;padding:4px 10px;border:1.5px solid #1E7A4A;color:#1E7A4A;font-weight:700;border-radius:6px;transform:rotate(-3deg);">
+                100% EGGLESS STAMP ✓
+              </span>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px;">
+            <button type="button" class="btn btn--primary btn--sm" id="downloadPdfBtn">Download PDF 📄</button>
+            <button type="button" class="btn btn--outline btn--sm" id="browserPrintBtn">Print Receipt 🖨️</button>
+            <button type="button" class="btn btn--outline btn--sm" id="copySummaryBtn">Copy Summary 📋</button>
+            <a href="menu.html" class="btn btn--outline btn--sm">Return to Menu</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/basket.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html>

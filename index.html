@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Green Cakes — 100% Eggless Boutique Patisserie in Kanpur</title>
+  <meta name="description" content="The Green Cakes is a 100% eggless boutique cloud patisserie in Kanpur founded by Ritu Tiwari and Ananya Tiwari. Explore our interactive cake stand, bento cakes, custom celebration studio, and WhatsApp ordering.">
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <!-- OPENING SCREEN: THE SELF-ASSEMBLING CAKE -->
+  <div class="cake-loader" id="cakeLoader" role="dialog" aria-label="Patisserie opening animation">
+    <div class="cake-loader__stage">
+      <svg class="cake-loader__svg" viewBox="0 0 220 210" aria-hidden="true">
+        <!-- Step 1: Tiny cake stand -->
+        <g class="cake-loader__part cake-loader__part--stand">
+          <ellipse cx="110" cy="186" rx="52" ry="9" fill="#E6D8C8" stroke="#2A1C16" stroke-width="2"/>
+          <rect x="98" y="156" width="24" height="30" rx="6" fill="#F4EBE0" stroke="#2A1C16" stroke-width="2"/>
+          <ellipse cx="110" cy="154" rx="76" ry="12" fill="#FFFDF9" stroke="#2A1C16" stroke-width="2.2"/>
+        </g>
+        <!-- Step 2: First sponge layer -->
+        <g class="cake-loader__part cake-loader__part--drop">
+          <rect x="52" y="122" width="116" height="30" rx="10" fill="#E9B872" stroke="#2A1C16" stroke-width="2"/>
+        </g>
+        <!-- Step 3: Cream piped between layers -->
+        <g class="cake-loader__part cake-loader__part--pipe">
+          <path d="M52 121 Q66 112 80 121 T108 121 T136 121 T168 121" fill="none" stroke="#FFFDF9" stroke-width="9" stroke-linecap="round"/>
+          <path d="M52 121 Q66 112 80 121 T108 121 T136 121 T168 121" fill="none" stroke="#D4336A" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <!-- Step 4: Second sponge layer -->
+        <g class="cake-loader__part cake-loader__part--drop">
+          <rect x="56" y="88" width="108" height="29" rx="10" fill="#F2C88B" stroke="#2A1C16" stroke-width="2"/>
+        </g>
+        <!-- Step 5: Frosting drip -->
+        <g class="cake-loader__part cake-loader__part--drop">
+          <path d="M54 89 C54 75 166 75 166 89 L166 98 Q154 110 144 96 Q132 114 118 98 Q104 112 92 97 Q78 112 66 96 Q58 106 54 98 Z" fill="#FCE7EC" stroke="#2A1C16" stroke-width="2"/>
+        </g>
+        <!-- Step 6: Strawberries & cherries -->
+        <g class="cake-loader__part cake-loader__part--berry">
+          <circle cx="82" cy="70" r="9" fill="#B4233C" stroke="#2A1C16" stroke-width="1.8"/>
+          <path d="M82 61 Q88 49 95 52" fill="none" stroke="#1E7A4A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M110 54 C118 54 122 68 110 77 C98 68 102 54 110 54 Z" fill="#D4336A" stroke="#2A1C16" stroke-width="1.8"/>
+          <path d="M104 54 L110 48 L116 54" fill="none" stroke="#1E7A4A" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="138" cy="70" r="9" fill="#B4233C" stroke="#2A1C16" stroke-width="1.8"/>
+          <path d="M138 61 Q143 49 150 52" fill="none" stroke="#1E7A4A" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="cake-loader__stamp">
+        <img src="assets/images/logo.jpeg" alt="The Green Cakes stamp">
+      </div>
+    </div>
+
+    <div class="cake-loader__message">Whisking something wonderful...</div>
+
+    <div class="baking-timer">
+      <div class="baking-timer__track">
+        <div class="baking-timer__fill"></div>
+      </div>
+      <div class="baking-timer__meta">
+        <span>⏲ Baking Timer · 100% Eggless</span>
+        <span data-loader-pct>0%</span>
+      </div>
+    </div>
+
+    <button type="button" class="cake-loader__skip" data-skip-loader>Enter Patisserie →</button>
+  </div>
+
+  <main id="mainContent">
+    <!-- 01. INTERACTIVE HERO COMPOSITION -->
+    <section class="hero-patisserie">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill-tag pill-tag--green">
+            <span class="pure-veg-dot"></span>
+            100% Eggless Cloud Patisserie · Kanpur
+          </span>
+
+          <h1 class="hero-title">
+            A little flour, a little magic, and <span class="italic-accent">absolutely no eggs.</span>
+          </h1>
+
+          <p class="hero-intro">
+            Welcome to <strong>The Green Cakes</strong> — a mother-and-daughter cloud bakery in Kanpur founded by Mrs. Ritu Tiwari and Ananya Tiwari. Every bento box and celebration cake is baked fresh after you order, with pure vegetarian warmth and zero doubt.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#cake-stand" class="btn btn--primary" data-cursor="strawberry" data-tip="Spin the stand!">Explore Menu & Cake Stand</a>
+            <a href="order.html" class="btn btn--green" data-cursor="whisk" data-tip="Place WhatsApp order">Order Now</a>
+            <a href="custom-cake.html" class="btn btn--outline">Design a Custom Cake</a>
+          </div>
+
+          <div class="hero-meta-strip">
+            <span>🎂 Bento Cakes from <strong>₹250</strong></span>
+            <span>✨ ½ kg Classics from <strong>₹350</strong></span>
+            <span>📍 29/46 Sirki Mohal, Kanpur</span>
+          </div>
+        </div>
+
+        <div class="hero-collage" aria-label="Interactive patisserie collage">
+          <div class="hero-frame-main" data-parallax="14">
+            <img src="assets/images/Gemini_Generated_Image_7wlmk07wlmk07wlm.png" alt="The Green Cakes signature eggless bento cake inside branded wooden keepsake box">
+          </div>
+
+          <figure class="hero-polaroid" data-parallax="-18" data-draggable data-cursor="sparkle" data-tip="Drag Starry Night!">
+            <img src="assets/images/IMG_20261001_120448.png" alt="Hand-painted Starry Night Van Gogh 100% eggless cake by The Green Cakes">
+            <figcaption>Starry Night Art ✨</figcaption>
+          </figure>
+
+          <!-- Draggable & Interactive Bakery Stickers -->
+          <div class="sticker-draggable sticker-badge-seal" style="top:10px;right:8px;" data-draggable data-parallax="22" data-cursor="sparkle" data-tip="Drag seal!">
+            <img src="assets/images/logo.jpeg" alt="The Green Cakes official pink scalloped seal">
+          </div>
+
+          <button type="button" class="sticker-draggable sticker-emoji-chip" style="top:34px;left:12px;" data-draggable data-egg="cherry" data-cursor="default" data-tip="Click or drag cherry!">
+            🍒
+          </button>
+
+          <button type="button" class="sticker-draggable" style="bottom:48px;right:6px;" data-draggable data-sticker-3d="cupcake" data-cursor="sparkle"></button>
+
+          <button type="button" class="sticker-draggable" style="top:125px;left:-14px;" data-draggable data-sticker-3d="candle" data-cursor="sparkle"></button>
+
+          <div class="sticker-draggable sticker-pill" style="top:46%;right:-10px;transform:rotate(5deg);" data-draggable data-cursor="whisk" data-tip="Drag note!">
+            Baked fresh to order ✨
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01b. FRESH OFF OUR COUNTER — DEDICATED SECTION DIRECTLY UNDER THE HERO -->
+    <section class="section section--butter" style="padding:46px 0;">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;">
+          <span class="eyebrow"><span class="pure-veg-dot"></span> Fresh Off Our Counter · Ready To Order</span>
+          <a href="menu.html" style="font-weight:700;font-size:0.88rem;color:var(--berry);text-decoration:underline;">View All 8 Eggless Flavours & Custom Cakes →</a>
+        </div>
+        <div class="hero-product-row" id="heroProductRow"></div>
+      </div>
+    </section>
+
+    <!-- 02. THE BAKERY WINDOW & OPEN/CLOSED SIGN -->
+    <section class="section section--pistachio">
+      <div class="container">
+        <div class="bakery-window-strip reveal">
+          <div>
+            <span class="eyebrow"><span class="pure-veg-dot"></span> The Bakery Window · Sirki Mohal, Kanpur</span>
+            <h2 style="font-size:clamp(1.75rem,3vw,2.5rem);margin-top:8px;">
+              Peek inside our <span class="italic-accent">kitchen counter</span>
+            </h2>
+            <p style="color:var(--ink-secondary);margin:10px 0 18px;max-width:56ch;">
+              We are a cloud bakery — no old stock sitting in glass fridges. Your cake is baked only after you place your order. Browse the menu, flip through Mrs. Ritu Tiwari’s Recipe Journal, or send a custom cake sketch.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="menu.html" class="btn btn--primary btn--sm">Step Into Full Menu →</a>
+              <button type="button" class="btn btn--outline btn--sm" data-open-journal>Open Recipe Journal 📖</button>
+              <button type="button" class="btn btn--outline btn--sm" data-replay-loader>Replay Cake Intro 🎂</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
+            <div class="hanging-sign" id="bakeryOpenSign">
+              <span style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-muted);font-weight:700;">Kanpur Cloud Kitchen</span>
+              <span class="hanging-sign__status" id="bakerySignStatus">OPEN NOW</span>
+              <span style="font-size:0.8rem;color:var(--ink-secondary);" id="bakerySignSub">10:00 AM – 8:00 PM IST</span>
+            </div>
+            <span style="font-size:0.78rem;color:var(--ink-muted);">Freshly baked to order in Kanpur</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. SIGNATURE FEATURE: THE INTERACTIVE CAKE STAND -->
+    <section class="section cakestand-section" id="cake-stand">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;">
+          <div>
+            <span class="eyebrow"><span class="pure-veg-dot"></span> Pick a Dessert Below · 100% Eggless</span>
+            <h2 style="font-size:clamp(2rem,4vw,3.2rem);margin-top:8px;">
+              Choose From <span class="italic-accent">Our Cakes</span>
+            </h2>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn--outline btn--sm" id="standPrevBtn" aria-label="Previous cake on stand">← Prev</button>
+            <button type="button" class="btn btn--outline btn--sm" id="standNextBtn" aria-label="Next cake on stand">Next →</button>
+          </div>
+        </div>
+
+        <div class="cakestand-stage" id="interactiveCakeStand">
+          <!-- LEFT: Name, description, price, ingredients -->
+          <div class="cakestand-panel" id="standLeftPanel">
+            <span class="eyebrow" id="standCategory">Bento Collection · 100% Eggless</span>
+            <h3 id="standName" style="font-size:1.95rem;margin-top:8px;">Bento Cake</h3>
+            <div class="cakestand-price" id="standPrice">₹250</div>
+            <p id="standDesc" style="color:var(--ink-secondary);font-size:0.95rem;"></p>
+
+            <button type="button" class="btn btn--outline btn--sm" id="standIngredientsToggle" style="margin-top:6px;">
+              View Ingredients & Allergens ▼
+            </button>
+            <div class="ingredients-drawer" id="standIngredientsDrawer" hidden>
+              <strong>Ingredients:</strong>
+              <ul id="standIngredientsList" style="margin:6px 0 8px;padding-left:18px;"></ul>
+              <div><strong>Allergens:</strong> <span id="standAllergens"></span></div>
+            </div>
+          </div>
+
+          <!-- CENTRE: Interactive Patisserie Cake Stand -->
+          <div class="cakestand-pedestal">
+            <div class="cakestand-halo" aria-hidden="true"></div>
+            <span class="cakestand-sticker cakestand-sticker--top" id="standStickerTop">Bestseller</span>
+            <span class="cakestand-sticker cakestand-sticker--left" id="standStickerLeft">100% Eggless 🟩</span>
+
+            <div class="cakestand-cake-wrap" id="standCakeWrap" data-cursor="strawberry" data-tip="Swipe or click tray!">
+              <img src="assets/images/Gemini_Generated_Image_7wlmk07wlmk07wlm.png" alt="Selected cake on stand" id="standCakeImg">
+            </div>
+
+            <!-- Sculpted Porcelain & Gold-Trimmed Patisserie Cake Stand -->
+            <svg class="cakestand-platter" viewBox="0 0 380 112" aria-hidden="true">
+              <defs>
+                <linearGradient id="standPorcelain" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#EDE0D1"/>
+                  <stop offset="48%" stop-color="#FFFDF9"/>
+                  <stop offset="100%" stop-color="#E5D4C0"/>
+                </linearGradient>
+                <linearGradient id="standRim" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFDF9"/>
+                  <stop offset="100%" stop-color="#EADACB"/>
+                </linearGradient>
+              </defs>
+              <!-- Soft tabletop shadow -->
+              <ellipse cx="190" cy="102" rx="92" ry="8" fill="rgba(35,20,14,0.14)"/>
+              <!-- Footed base -->
+              <path d="M112 96 C126 84 254 84 268 96 Z" fill="url(#standPorcelain)" stroke="#23140E" stroke-width="2"/>
+              <ellipse cx="190" cy="96" rx="78" ry="8" fill="#FFFDF9" stroke="#23140E" stroke-width="2"/>
+              <!-- Turned baluster stem -->
+              <path d="M164 40 C172 52 162 66 156 84 L224 84 C218 66 208 52 216 40 Z" fill="url(#standPorcelain)" stroke="#23140E" stroke-width="2"/>
+              <ellipse cx="190" cy="61" rx="22" ry="5.5" fill="#FFFDF9" stroke="#23140E" stroke-width="1.6"/>
+              <!-- Scalloped top tray with gilded rim -->
+              <ellipse cx="190" cy="24" rx="174" ry="18" fill="url(#standRim)" stroke="#23140E" stroke-width="2.2"/>
+              <ellipse cx="190" cy="21" rx="164" ry="13" fill="#FFFDF9" stroke="#E3A72F" stroke-width="1.6" stroke-dasharray="6 4"/>
+              <path d="M22 28 Q36 39 50 29 Q64 40 78 30 Q92 41 106 31 Q120 42 134 32 Q148 42 162 32 Q176 42 190 32 Q204 42 218 32 Q232 42 246 32 Q260 41 274 31 Q288 40 302 30 Q316 39 330 29 Q344 37 358 28" fill="none" stroke="#23140E" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- RIGHT: Sizes, Flavour selector, Quantity, Add to Order -->
+          <div class="cakestand-panel" id="standRightPanel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px dashed var(--border-strong);">
+              <div>
+                <span class="eyebrow">Size / Variety</span>
+                <div id="standSize" style="font-weight:700;font-size:1.05rem;margin-top:2px;">All flavours</div>
+              </div>
+              <span class="pill-tag pill-tag--green" id="standAvail">Freshly baked to order</span>
+            </div>
+
+            <div id="standFlavourWrap" style="margin-top:14px;">
+              <span class="eyebrow">Flavour Selection</span>
+              <div class="flavour-chips" id="standFlavourChips"></div>
+            </div>
+
+            <div class="form-field">
+              <label for="standCakeNote">Optional message on cake</label>
+              <input type="text" id="standCakeNote" placeholder="e.g., Happy Birthday!">
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:12px;">
+              <span style="font-weight:700;font-size:0.9rem;">Quantity</span>
+              <div class="qty-stepper">
+                <button type="button" id="standQtyDec" aria-label="Decrease quantity">−</button>
+                <span id="standQtyVal">1</span>
+                <button type="button" id="standQtyInc" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+
+            <div style="display:grid;gap:10px;margin-top:18px;">
+              <button type="button" class="btn btn--primary" id="standAddBtn" data-cursor="whisk" data-tip="Add to box!">Add to Order Basket</button>
+              <a href="product.html?id=bento-cake" class="btn btn--outline btn--sm" id="standViewLink">View Full Cake Page →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM: Horizontal Dessert Selector Tray -->
+        <div class="selector-tray" id="standSelectorTray" aria-label="Select a cake to display on the cake stand"></div>
+      </div>
+    </section>
+
+    <!-- 04. BESPOKE CREATIONS SCRAPBOOK REEL -->
+    <section class="section section--butter">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;">
+          <div>
+            <span class="eyebrow">From Our Kanpur Kitchen · Real Client Cakes</span>
+            <h2 style="font-size:clamp(2rem,4vw,3rem);margin-top:8px;">
+              Your imagination, <span class="italic-accent">our frosting.</span>
+            </h2>
+          </div>
+          <a href="custom-cake.html" class="btn btn--primary">Open Custom Cake Studio →</a>
+        </div>
+
+        <div class="h-scroll-reel" id="homeCustomReel"></div>
+      </div>
+    </section>
+
+    <!-- 05. LOVE LETTERS & FOUNDERS' STORY TEASER -->
+    <section class="section section--ivory">
+      <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;">
+        <article class="scrapbook-note reveal" style="background:var(--bg-blush);">
+          <span class="eyebrow">Customer Love Notes · Real Screenshots</span>
+          <h2 style="font-size:2rem;margin:10px 0 12px;">Envelopes from <span class="italic-accent">happy celebrations</span></h2>
+          <p style="color:var(--ink-secondary);">
+            “Jabse apke yaha se cake khaya tha uske badd kahi aur ka pasand nhi ata” — open our genuine WhatsApp love letters from happy Kanpur celebrations inside the paper archive.
+          </p>
+          <a href="reviews.html" class="btn btn--primary btn--sm" style="margin-top:10px;">Open Love Letter Archive 💌</a>
+        </article>
+
+        <article class="scrapbook-note reveal" style="background:var(--bg-lavender);">
+          <span class="eyebrow">Est. 2023 · Ritu Tiwari & Ananya Tiwari</span>
+          <h2 style="font-size:2rem;margin:10px 0 12px;">A Mother & Daughter’s <span class="italic-accent">Eggless Promise</span></h2>
+          <p style="color:var(--ink-secondary);">
+            It started with one small doubt: could an eggless cake actually taste unforgettable? That first half-kg cake for a best friend became The Green Cakes.
+          </p>
+          <a href="about.html" class="btn btn--outline btn--sm" style="margin-top:10px;">Read Founders’ Scrapbook →</a>
+        </article>
+      </div>
+    </section>
+    <!-- 06. FINALE: SELF-ASSEMBLING CAKE STAND AS YOU REACH THE END OF THE PAGE -->
+    <section class="section section--pistachio" id="finaleCakeSection">
+      <div class="container">
+        <div class="finale-cake-card">
+          <div class="finale-stage">
+            <svg id="finaleCakeSvg" viewBox="0 0 280 245" width="270" height="236" aria-label="Self-assembling finale cake stand">
+              <!-- Layer 1: Stand -->
+              <g class="finale-layer" data-finale-step="1">
+                <ellipse cx="140" cy="222" rx="64" ry="9" fill="#E7D8C7" stroke="#23140E" stroke-width="2"/>
+                <path d="M124 188 L156 188 L150 220 L130 220 Z" fill="#FFFDF9" stroke="#23140E" stroke-width="2"/>
+                <ellipse cx="140" cy="186" rx="96" ry="14" fill="#FFFDF9" stroke="#23140E" stroke-width="2.2"/>
+              </g>
+              <!-- Layer 2: Bottom Sponge -->
+              <g class="finale-layer" data-finale-step="2">
+                <rect x="68" y="148" width="144" height="36" rx="12" fill="#E9B872" stroke="#23140E" stroke-width="2"/>
+              </g>
+              <!-- Layer 3: Cream & Berry Swirl -->
+              <g class="finale-layer" data-finale-step="3">
+                <path d="M68 147 Q86 135 104 147 T140 147 T176 147 T212 147" fill="none" stroke="#FFFDF9" stroke-width="11" stroke-linecap="round"/>
+                <path d="M68 147 Q86 135 104 147 T140 147 T176 147 T212 147" fill="none" stroke="#E02165" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+              <!-- Layer 4: Upper Sponge -->
+              <g class="finale-layer" data-finale-step="4">
+                <rect x="76" y="106" width="128" height="34" rx="12" fill="#F2C88B" stroke="#23140E" stroke-width="2"/>
+              </g>
+              <!-- Layer 5: Chocolate / Berry Frosting Drip -->
+              <g class="finale-layer" data-finale-step="5">
+                <path d="M74 108 C74 92 206 92 206 108 L206 122 Q192 136 180 118 Q166 138 150 118 Q136 136 122 118 Q106 138 92 118 Q82 130 74 122 Z" fill="#FFDCE8" stroke="#23140E" stroke-width="2"/>
+                <circle cx="110" cy="108" r="2.2" fill="#E02165"/>
+                <circle cx="142" cy="103" r="2.2" fill="#15804B"/>
+                <circle cx="170" cy="109" r="2.2" fill="#F7C948"/>
+              </g>
+              <!-- Layer 6: Cherries, Candle & Pure Green Heart -->
+              <g class="finale-layer" data-finale-step="6">
+                <circle cx="106" cy="84" r="10" fill="#B8163A" stroke="#23140E" stroke-width="1.8"/>
+                <path d="M106 74 Q112 60 120 64" fill="none" stroke="#15804B" stroke-width="2" stroke-linecap="round"/>
+                <rect x="134" y="56" width="12" height="34" rx="4" fill="#E02165" stroke="#23140E" stroke-width="1.8"/>
+                <path d="M140 38 C145 45 146 52 140 55 C134 52 135 45 140 38 Z" fill="#FFC83D"/>
+                <circle cx="174" cy="84" r="10" fill="#B8163A" stroke="#23140E" stroke-width="1.8"/>
+                <path d="M174 74 Q180 60 188 64" fill="none" stroke="#15804B" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <span class="pill-tag pill-tag--green"><span class="pure-veg-dot"></span> Baked Fresh For You</span>
+            <h2 style="font-size:clamp(1.85rem,3.5vw,2.6rem);margin:12px 0;">
+              And that’s how <span class="italic-accent">your cake</span> comes together!
+            </h2>
+            <p style="color:var(--ink-secondary);margin:0 0 16px;">
+              As you scrolled to the end of our little bakery, each sponge layer, cream swirl, drip, and cherry stacked into place — just like every order baked fresh in Kanpur.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="order.html" class="btn btn--primary">Go To Order Counter 🧺</a>
+              <button type="button" class="btn btn--outline" id="replayFinaleBtn">Rebuild Cake Again 🎂</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/basket.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/cakestand.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Populate immediate Sonoma & Bernice style hero product strip
+      var heroRow = document.getElementById('heroProductRow');
+      if (heroRow && window.TGC && TGC.PRODUCTS) {
+        var bento = TGC.PRODUCTS.find(function (p) { return p.id === 'bento-cake'; });
+        var truffle = TGC.PRODUCTS.find(function (p) { return p.id === 'chocolate-truffle-cake'; });
+        var choc = TGC.PRODUCTS.find(function (p) { return p.id === 'chocolate-cake'; });
+        var starry = TGC.CUSTOM_SHOWCASE && TGC.CUSTOM_SHOWCASE[0];
+        var cards = [];
+        if (starry) {
+          cards.push(
+            '<article class="hero-quick-card">' +
+            '  <a href="custom-cake.html?inspo=starry-night"><img src="' + starry.image + '" alt="' + starry.title + '"></a>' +
+            '  <span class="eyebrow">★ Custom Art Favourite</span>' +
+            '  <div class="hero-quick-card__title"><a href="custom-cake.html?inspo=starry-night">Starry Night Cake</a></div>' +
+            '  <div class="hero-quick-card__sub">Hand-painted · Quote on WhatsApp</div>' +
+            '  <a href="custom-cake.html?inspo=starry-night" class="btn btn--outline btn--sm" style="margin-top:auto;">Customise Starry Night →</a>' +
+            '</article>'
+          );
+        }
+        [bento, truffle, choc].forEach(function (p) {
+          if (!p) return;
+          cards.push(
+            '<article class="hero-quick-card">' +
+            '  <a href="product.html?id=' + encodeURIComponent(p.id) + '"><img src="' + p.image + '" alt="' + p.name + '"></a>' +
+            '  <span class="eyebrow"><span class="pure-veg-dot"></span> ' + p.size + '</span>' +
+            '  <div class="hero-quick-card__title"><a href="product.html?id=' + encodeURIComponent(p.id) + '">' + p.name + ' · ' + TGC.formatINR(p.price) + '</a></div>' +
+            '  <div class="hero-quick-card__sub">' + p.shortNote + '</div>' +
+            '  <button type="button" class="btn btn--primary btn--sm" style="margin-top:auto;" data-hero-add="' + p.id + '">+ Add · ' + TGC.formatINR(p.price) + '</button>' +
+            '</article>'
+          );
+        });
+        heroRow.innerHTML = cards.join('');
+        heroRow.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-hero-add]');
+          if (btn) {
+            TGC.addToBasket({ productId: btn.getAttribute('data-hero-add'), qty: 1 });
+          }
+        });
+      }
+
+      // Populate live bakery open/closed sign
+      if (window.TGC && TGC.getBakeryOpenStatus) {
+        var st = TGC.getBakeryOpenStatus();
+        var sign = document.getElementById('bakeryOpenSign');
+        var statusEl = document.getElementById('bakerySignStatus');
+        var subEl = document.getElementById('bakerySignSub');
+        if (sign && statusEl && subEl) {
+          sign.classList.add(st.isOpen ? 'is-open' : 'is-closed');
+          statusEl.textContent = st.label;
+          subEl.textContent = TGC.BRAND.hours.display;
+        }
+      }
+      // Populate Custom Showcase Reel with all designs
+      var reel = document.getElementById('homeCustomReel');
+      if (reel && window.TGC && TGC.CUSTOM_SHOWCASE) {
+        reel.innerHTML = TGC.CUSTOM_SHOWCASE.map(function (c) {
+          return (
+            '<article class="scrapbook-card">' +
+            '  <img src="' + c.image + '" alt="' + c.title + '" loading="lazy">' +
+            '  <h3 style="font-size:1.15rem;margin:12px 0 4px;">' + c.title + '</h3>' +
+            '  <p style="font-size:0.84rem;color:var(--ink-secondary);margin:0 0 10px;">' + c.note + '</p>' +
+            '  <a href="custom-cake.html?inspo=' + encodeURIComponent(c.id) + '" class="btn btn--outline btn--sm" style="width:100%;">Customise Similar →</a>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      // Scroll-driven Finale Cake Builder at bottom of page
+      var finaleSec = document.getElementById('finaleCakeSection');
+      var finaleLayers = document.querySelectorAll('[data-finale-step]');
+      var replayFinaleBtn = document.getElementById('replayFinaleBtn');
+      var finaleTimers = [];
+      function buildFinaleCake(force) {
+        finaleTimers.forEach(clearTimeout);
+        finaleTimers = [];
+        if (force) {
+          finaleLayers.forEach(function (l) { l.classList.remove('is-built'); });
+        }
+        finaleLayers.forEach(function (layer, idx) {
+          finaleTimers.push(
+            setTimeout(function () {
+              layer.classList.add('is-built');
+            }, 180 * (idx + 1))
+          );
+        });
+      }
+      if (finaleSec && finaleLayers.length) {
+        if ('IntersectionObserver' in window) {
+          var fObs = new IntersectionObserver(
+            function (entries) {
+              if (entries[0].isIntersecting) {
+                buildFinaleCake(false);
+                fObs.disconnect();
+              }
+            },
+            { threshold: 0.28 }
+          );
+          fObs.observe(finaleSec);
+        } else {
+          buildFinaleCake(false);
+        }
+        if (replayFinaleBtn) {
+          replayFinaleBtn.addEventListener('click', function () {
+            buildFinaleCake(true);
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>

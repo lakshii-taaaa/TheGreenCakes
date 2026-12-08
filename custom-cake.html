@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Cake Studio — The Green Cakes</title>
+  <meta name="description" content="Design your bespoke 100% eggless celebration cake in Kanpur with our 10-step Custom Cake Studio and send your design directly on WhatsApp.">
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to custom cake studio</a>
+
+  <main id="mainContent">
+    <section class="page-hero section--lavender">
+      <div class="container">
+        <span class="pill-tag pill-tag--green"><span class="pure-veg-dot"></span> Bespoke 100% Eggless Studio</span>
+        <h1>Your imagination, <span class="italic-accent">our frosting.</span></h1>
+        <p class="page-hero__lead">
+          From minimalist bento meme cakes to hand-painted Van Gogh buttercream art and two-tier celebration cakes — configure your dream cake in 10 quick steps, watch the live preview update, and send your design to us on WhatsApp.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--ivory" id="customStudioApp">
+      <div class="container studio-layout">
+        <!-- LIVE PREVIEW & QUOTATION SUMMARY -->
+        <aside class="studio-preview-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <span class="eyebrow">Live Cake Sketch</span>
+            <span class="pill-tag pill-tag--green"><span class="pure-veg-dot"></span> 100% Eggless</span>
+          </div>
+
+          <div class="cake-preview-canvas" id="liveCakePreviewSvg"></div>
+
+          <div id="inspoPreviewWrap" hidden style="display:flex;gap:12px;align-items:center;margin-top:14px;padding:10px;border-radius:12px;background:var(--bg-ivory);border:1px solid var(--border-soft);"></div>
+
+          <h2 style="font-size:1.45rem;margin:18px 0 10px;">Design & Quotation Summary</h2>
+          <div id="customQuotationSummary"></div>
+
+          <div style="display:grid;gap:10px;margin-top:16px;">
+            <button type="button" class="btn btn--green" id="sendDesignWaBtn">Send My Design on WhatsApp 💬</button>
+            <button type="button" class="btn btn--primary" id="requestQuoteBtn">Request a Custom Quote ✨</button>
+          </div>
+          <p style="font-size:0.78rem;color:var(--ink-muted);margin:10px 0 0;">
+            Note: Opening WhatsApp does not automatically confirm your custom slot. Our team confirms final pricing & availability after reviewing your design.
+          </p>
+        </aside>
+
+        <!-- 10-STEP INTERACTIVE CUSTOMIZER -->
+        <div class="studio-steps">
+          <div class="studio-step-card">
+            <span class="eyebrow">Step 01 · Cake Type</span>
+            <div class="option-grid" id="stepCakeType"></div>
+          </div>
+
+          <div class="studio-step-card">
+            <span class="eyebrow">Step 02 · Cake Size</span>
+            <div class="option-grid" id="stepCakeSize"></div>
+          </div>
+
+          <div class="studio-step-card">
+            <span class="eyebrow">Step 03 · Flavour</span>
+            <div class="flavour-chips" id="stepCakeFlavour" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="studio-step-card">
+            <span class="eyebrow">Step 04 · Frosting Finish</span>
+            <div class="option-grid" id="stepCakeFrosting"></div>
+          </div>
+
+          <div class="studio-step-card">
+            <span class="eyebrow">Step 05 · Decoration Style</span>
+            <div class="flavour-chips" id="stepCakeDeco" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="studio-step-card">
+            <span class="eyebrow">Step 06 · Occasion</span>
+            <div class="flavour-chips" id="stepCakeOccasion" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="studio-step-card">
+            <span class="eyebrow">Step 07 · Message Written on Cake</span>
+            <div class="form-field">
+              <label for="customCakeMessage">Piped text (appears live on the cake sketch!)</label>
+              <input type="text" id="customCakeMessage" maxlength="36" placeholder="e.g., Happy 21st! or Someone I love...">
+            </div>
+          </div>
+
+          <div class="studio-step-card">
+            <span class="eyebrow">Step 08 · Preferred Pickup Date</span>
+            <div class="form-field">
+              <label for="customPickupDate">When would you like to pick it up in Kanpur?</label>
+              <input type="date" id="customPickupDate">
+            </div>
+          </div>
+
+          <div class="studio-step-card">
+            <span class="eyebrow">Step 09 · Upload an Inspiration Photograph</span>
+            <div class="form-field">
+              <label for="customInspoUpload">Choose a reference photo from your device (optional)</label>
+              <input type="file" id="customInspoUpload" accept="image/*">
+            </div>
+            <p style="font-size:0.82rem;color:var(--ink-muted);margin:8px 0 0;">
+              Because WhatsApp click-to-chat links only prefill text, if you upload a reference photo here, please attach that image manually inside the WhatsApp chat once it opens.
+            </p>
+          </div>
+
+          <div class="studio-step-card">
+            <span class="eyebrow">Step 10 · Customer Details</span>
+            <div class="form-field">
+              <label for="customCustName">Your Name *</label>
+              <input type="text" id="customCustName" required placeholder="e.g., Your Full Name">
+            </div>
+            <div class="form-field">
+              <label for="customCustPhone">Mobile / WhatsApp Number *</label>
+              <input type="tel" id="customCustPhone" required placeholder="10-digit mobile number">
+            </div>
+            <div class="form-field">
+              <label for="customCustNotes">Extra Colours, Toppers, or Dietary Notes</label>
+              <textarea id="customCustNotes" rows="3" placeholder="Mention pastel shades, edible pearls, photo print, etc."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/basket.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/custom-cake.js"></script>
+</body>
+</html>

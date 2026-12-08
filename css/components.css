@@ -1,0 +1,881 @@
+/* ==========================================================================
+   THE GREEN CAKES — SHARED COMPONENTS
+   Loader, Floating Nav, Custom Cursor, Order Ticket, Basket Drawer, Footer
+   ========================================================================== */
+
+/* ==========================================================================
+   0. BREAD & CHOCOLATE GANACHE SCROLL PROGRESS BAR (WITH SPRINKLES)
+   ========================================================================== */
+.bread-scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  height: 11px;
+  pointer-events: none;
+  background: linear-gradient(180deg, #D99B52 0%, #F5DBA8 45%, #ECC482 100%);
+  border-bottom: 1.5px solid #B57335;
+  box-shadow: 0 2px 8px rgba(42, 28, 22, 0.14);
+}
+
+.bread-scroll-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* Subtle porous brioche bread texture */
+  background-image:
+    radial-gradient(rgba(181, 115, 53, 0.25) 1px, transparent 1.2px),
+    radial-gradient(rgba(255, 250, 235, 0.55) 1px, transparent 1.2px);
+  background-size: 14px 10px;
+  background-position: 0 0, 7px 4px;
+}
+
+.ganache-fill {
+  position: relative;
+  height: 100%;
+  width: 4%;
+  background: linear-gradient(180deg, #6E3C2B 0%, #4A2519 55%, #34170E 100%);
+  border-right: 2px solid #2A120B;
+  border-radius: 0 6px 6px 0;
+  box-shadow: inset 0 2px 3px rgba(255, 224, 198, 0.28), 0 3px 8px rgba(52, 23, 14, 0.35);
+  transition: width 0.12s ease-out;
+}
+
+/* Glossy scalloped chocolate ganache drips + sprinkles along the fill */
+.ganache-fill::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 7px;
+  background: radial-gradient(circle at 8px 0, #3A1B11 6px, transparent 6.5px);
+  background-size: 16px 7px;
+  background-repeat: repeat-x;
+}
+
+.ganache-sprinkles {
+  position: absolute;
+  inset: 1px 6px 2px 0;
+  background-image:
+    radial-gradient(circle, #FF70A6 1.5px, transparent 1.8px),
+    radial-gradient(circle, #FFE97D 1.5px, transparent 1.8px),
+    radial-gradient(circle, #64DF9E 1.5px, transparent 1.8px),
+    radial-gradient(circle, #FFFFFF 1.3px, transparent 1.6px);
+  background-size: 46px 9px, 62px 9px, 74px 9px, 52px 9px;
+  background-position: 6px 2px, 22px 5px, 36px 2px, 14px 6px;
+}
+
+.ganache-drip-tip {
+  position: absolute;
+  right: -5px;
+  bottom: -9px;
+  width: 10px;
+  height: 11px;
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  background: #3D1D13;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* 1. Self-Assembling Cake Opening Loader */
+.cake-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: radial-gradient(circle at 50% 42%, var(--bg-butter) 0%, var(--bg-ivory) 70%);
+  padding: 24px;
+  transition: opacity 0.55s ease, visibility 0.55s ease, transform 0.55s ease;
+}
+
+.cake-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.03);
+}
+
+.cake-loader__stage {
+  position: relative;
+  width: 240px;
+  height: 220px;
+  display: grid;
+  place-items: center;
+}
+
+.cake-loader__svg {
+  width: 220px;
+  height: 210px;
+  overflow: visible;
+}
+
+.cake-loader__part {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.45s var(--ease-spring), transform 0.55s var(--ease-bounce);
+}
+
+.cake-loader__part--stand {
+  transform: translateY(18px) scale(0.92);
+}
+.cake-loader__part--drop {
+  transform: translateY(-28px) scale(0.95);
+}
+.cake-loader__part--pipe {
+  transform: scaleX(0.4);
+}
+.cake-loader__part--berry {
+  transform: translateY(-20px) scale(0.5);
+}
+.cake-loader__part.is-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.cake-loader__stamp {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid var(--berry);
+  background: var(--bg-paper);
+  padding: 4px;
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  transform: scale(1.5) rotate(-14deg);
+  transition: opacity 0.35s ease, transform 0.5s var(--ease-bounce);
+}
+.cake-loader__stamp.is-in {
+  opacity: 1;
+  transform: scale(1) rotate(-8deg);
+}
+.cake-loader__stamp img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cake-loader__message {
+  font-family: var(--font-hand);
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  color: var(--berry);
+  min-height: 2.2rem;
+  text-align: center;
+}
+
+/* Baking timer progress pill */
+.baking-timer {
+  width: min(290px, 82vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.baking-timer__track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--border-soft);
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+}
+
+.baking-timer__fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--green-pure), var(--berry));
+  transition: width 0.25s ease;
+}
+
+.baking-timer__meta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.cake-loader__skip {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.cake-loader__skip:hover {
+  color: var(--ink-primary);
+  border-color: var(--ink-primary);
+}
+
+/* 2. Floating Navigation System */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  padding: 14px 16px;
+  transition: padding 0.3s var(--ease-spring);
+}
+
+.site-header.is-scrolled {
+  padding: 8px 16px;
+}
+
+.site-nav {
+  width: min(var(--max-width), 100%);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 249, 0.72);
+  border: 1px solid rgba(42, 28, 22, 0.08);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+[data-theme="dark"] .site-nav {
+  background: rgba(33, 22, 17, 0.72);
+  border-color: rgba(247, 239, 230, 0.10);
+}
+
+.site-header.is-scrolled .site-nav {
+  padding: 7px 16px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-card);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.brand-mark__seal {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--berry);
+  transition: transform 0.35s var(--ease-bounce);
+}
+.site-header.is-scrolled .brand-mark__seal {
+  width: 36px;
+  height: 36px;
+}
+.brand-mark:hover .brand-mark__seal {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.brand-mark__text {
+  display: flex;
+  flex-direction: column;
+}
+.brand-mark__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.05;
+}
+.brand-mark__sub {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-pure);
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  background: var(--bg-blush);
+  color: var(--berry);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s var(--ease-bounce), border-color 0.2s ease;
+}
+.icon-btn:hover {
+  transform: scale(1.07);
+  border-color: var(--berry);
+}
+
+.basket-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: transform 0.2s var(--ease-bounce);
+}
+.basket-pill:hover {
+  transform: translateY(-1px);
+}
+.basket-pill__count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--berry);
+  color: #fff;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--green-pure);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+[data-theme="dark"] .nav-wa-btn {
+  color: #0D2317;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+/* Mobile Nav Drawer */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: var(--bg-ivory);
+  padding: 88px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  transform: translateY(-105%);
+  transition: transform 0.35s var(--ease-spring);
+}
+.mobile-menu.is-open {
+  transform: translateY(0);
+}
+.mobile-menu__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mobile-menu__links a {
+  display: block;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+.mobile-menu__links a[aria-current="page"] {
+  background: var(--bg-blush);
+  color: var(--berry);
+  border-color: var(--border-soft);
+}
+.mobile-menu__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+
+/* 3. Basket Slide-Over Drawer & Floating Order Ticket */
+.basket-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(20, 12, 8, 0.48);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.basket-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.basket-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(430px, 100vw);
+  z-index: 1110;
+  background: var(--bg-paper);
+  border-left: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(104%);
+  transition: transform 0.35s var(--ease-spring);
+}
+.basket-drawer.is-open {
+  transform: translateX(0);
+}
+
+.basket-drawer__head {
+  padding: 20px 22px;
+  border-bottom: 1px dashed var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.basket-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.basket-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-soft);
+}
+.basket-item img {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+.basket-item__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.basket-item__meta {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 3px 8px;
+  background: var(--bg-paper);
+}
+.qty-stepper button {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  border-radius: 50%;
+}
+.qty-stepper button:hover {
+  background: var(--bg-blush);
+  color: var(--berry);
+}
+
+.basket-drawer__foot {
+  padding: 18px 22px 22px;
+  border-top: 1px dashed var(--border-strong);
+  background: var(--bg-ivory);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Floating Paper Order Ticket */
+.order-ticket-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 880;
+  background: var(--bg-butter);
+  color: var(--ink-primary);
+  border: 1.5px dashed var(--caramel);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: rotate(-1.5deg);
+  transition: transform 0.25s var(--ease-bounce), opacity 0.25s ease;
+}
+.order-ticket-float:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+.order-ticket-float.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+}
+.order-ticket-float__tag {
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--berry);
+}
+
+/* 4. Custom Desktop Cursor + Easter Egg Cookie Trail */
+@media (hover: hover) and (pointer: fine) {
+  .has-custom-cursor {
+    cursor: none;
+  }
+  .has-custom-cursor a,
+  .has-custom-cursor button,
+  .has-custom-cursor [data-draggable] {
+    cursor: none;
+  }
+}
+
+.patisserie-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9998;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  display: none;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.14s ease-out;
+}
+.has-custom-cursor .patisserie-cursor {
+  display: inline-flex;
+}
+.patisserie-cursor__badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg-paper);
+  border: 1.5px solid var(--berry);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  transition: transform 0.18s var(--ease-bounce), background-color 0.2s ease;
+}
+.patisserie-cursor.is-hovering .patisserie-cursor__badge {
+  transform: scale(1.28);
+  background: var(--bg-blush);
+}
+.patisserie-cursor__tip {
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.patisserie-cursor.has-tip .patisserie-cursor__tip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cursor-sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9997;
+  font-size: 0.95rem;
+  animation: sparkFade 0.7s ease-out forwards;
+}
+@keyframes sparkFade {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+  100% { opacity: 0; transform: translate(-50%, -140%) scale(1.25); }
+}
+
+/* 5. Toast & Easter Egg Popup */
+.tgc-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 90px);
+  z-index: 1200;
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  transition: transform 0.35s var(--ease-bounce), opacity 0.25s ease;
+}
+.tgc-toast.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+/* 5b. Pinterest-Coded Torn Paper Corners, Sprinkles & 3D Celebration Stickers */
+.torn-paper-corner {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.72;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(224, 33, 101, 0.22) 2px, transparent 2.5px),
+    radial-gradient(circle at 65% 40%, rgba(21, 128, 75, 0.22) 2px, transparent 2.5px),
+    radial-gradient(circle at 40% 75%, rgba(227, 167, 47, 0.28) 2px, transparent 2.5px),
+    repeating-linear-gradient(135deg, rgba(255, 233, 168, 0.75) 0 10px, rgba(255, 220, 232, 0.75) 10px 20px);
+  background-size: 32px 32px, 32px 32px, 32px 32px, 100% 100%;
+  clip-path: polygon(0 0, 100% 0, 88% 18%, 95% 36%, 76% 52%, 82% 72%, 58% 82%, 44% 96%, 22% 86%, 0 100%);
+  filter: drop-shadow(2px 4px 6px rgba(35, 20, 14, 0.10));
+}
+.torn-paper-corner--tr {
+  top: 0;
+  right: 0;
+  transform: scaleX(-1);
+}
+.torn-paper-corner--bl {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+.torn-paper-corner--br {
+  bottom: 0;
+  right: 0;
+  transform: scale(-1, -1);
+}
+
+.sprinkle-pill {
+  position: absolute;
+  width: 14px;
+  height: 5px;
+  border-radius: 99px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.78;
+  box-shadow: 0 2px 4px rgba(35, 20, 14, 0.14);
+}
+
+.sparkle-glint {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  color: var(--gold-leaf);
+  font-size: 1.05rem;
+  animation: twinkleSpark 3.4s ease-in-out infinite;
+}
+@keyframes twinkleSpark {
+  0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1.18) rotate(14deg); }
+}
+
+/* Glossy 3D Die-Cut Celebration Stickers */
+.sticker-3d {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  filter:
+    drop-shadow(0 2px 0 #FFFFFF)
+    drop-shadow(0 -2px 0 #FFFFFF)
+    drop-shadow(2px 0 0 #FFFFFF)
+    drop-shadow(-2px 0 0 #FFFFFF)
+    drop-shadow(0 10px 16px rgba(35, 20, 14, 0.22));
+  transition: transform 0.32s var(--ease-bounce), filter 0.25s ease;
+}
+.sticker-3d:hover {
+  transform: translateY(-4px) scale(1.1) rotate(-4deg);
+  filter:
+    drop-shadow(0 2px 0 #FFFFFF)
+    drop-shadow(0 -2px 0 #FFFFFF)
+    drop-shadow(2px 0 0 #FFFFFF)
+    drop-shadow(-2px 0 0 #FFFFFF)
+    drop-shadow(0 14px 22px rgba(224, 33, 101, 0.32));
+}
+.sticker-3d--corner {
+  position: absolute;
+  z-index: 5;
+}
+@media (max-width: 768px) {
+  .torn-paper-corner {
+    width: 92px;
+    height: 92px;
+    opacity: 0.55;
+  }
+  .sticker-3d--corner {
+    transform: scale(0.78);
+  }
+}
+
+/* 6. Footer */
+.site-footer {
+  background: var(--bg-paper);
+  border-top: 1px solid var(--border-soft);
+  padding: 56px 0 32px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  gap: 32px;
+  padding-bottom: 36px;
+  border-bottom: 1px dashed var(--border-strong);
+}
+
+.footer-links {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.footer-links a {
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+}
+.footer-links a:hover {
+  color: var(--berry);
+}
+
+.footer-bottom {
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* 7. Modals (Recipe Journal / Quick View / Screenshot Proof) */
+.tgc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1150;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(20, 12, 8, 0.58);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.tgc-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+.tgc-modal__dialog {
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-paper);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-float);
+  padding: 28px;
+  position: relative;
+}
+.tgc-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+@media (max-width: 980px) {
+  .nav-links,
+  .nav-wa-label {
+    display: none;
+  }
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .order-ticket-float {
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    justify-content: space-between;
+  }
+}
