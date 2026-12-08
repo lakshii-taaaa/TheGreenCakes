@@ -1,4 +1,4 @@
-# The Green Cakes: Whimsical Digital Patisserie
+# The Green Cakes
 
 Official multi-page boutique bakery website for **The Green Cakes** (`@thegreencakes`), a **100% eggless, pure-vegetarian cloud patisserie** in **Kanpur, Uttar Pradesh**, founded in 2023 by **Mrs. Ritu Tiwari** (Founder) and **Ananya Tiwari** (Co-Founder & Manager).
 
@@ -17,24 +17,6 @@ Official multi-page boutique bakery website for **The Green Cakes** (`@thegreenc
 - **Operating Model:** Freshly baked to order cloud bakery (no pre-stocked shelf inventory)
 
 ---
-
-## Verified Menu & Pricing (100% Eggless)
-
-| Product | Size / Variety | Price |
-|---|---|---:|
-| Bento Cake | All 7 available flavours | ₹250 |
-| Chocolate Cake | ½ kg | ₹400 |
-| Chocolate Truffle Cake | ½ kg | ₹550 |
-| Pineapple Cake | ½ kg | ₹350 |
-| Blueberry Cake | ½ kg | ₹350 |
-| Strawberry Cake | ½ kg | ₹350 |
-| Butterscotch Cake | ½ kg | ₹350 |
-| Black Forest Cake | ½ kg | ₹350 |
-
-Additional custom and seasonal creations (including the *Van Gogh Starry Night Cake*, *Fresh Mango Bliss Square Cake*, *Peacock Feather & Flute Gold-Leaf Cake*, *Sky-Blue & Ivory Two-Tier Pearl Cake*, and *Ribbon-Tied Dessert Tub Gift Box*) are showcased across the Menu and Custom Studio with direct WhatsApp quotation links.
-
----
-
 ## Key Website Features
 
 1. **Opening Self-Assembling Cake & Finale Builder:** Animated SVG cake assembly on first visit (with Skip and `prefers-reduced-motion` support), plus a scroll-triggered self-building cake stand at the bottom of the homepage (`index.html`).
