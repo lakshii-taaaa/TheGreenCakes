@@ -1,10 +1,10 @@
 /* ==========================================================================
-   THE GREEN CAKES — DESIGN TOKENS (VIBRANT SONOMA + BERNICE INSPIRED PALETTE)
+   THE GREEN CAKES: DESIGN TOKENS (VIBRANT SONOMA + BERNICE INSPIRED PALETTE)
    Sunlit Editorial Patisserie (Light) & Midnight Chocolate Patisserie (Dark)
    ========================================================================== */
 
 :root {
-  /* Core Surfaces — Warm Artisanal Cream & Rich Patisserie Pastels */
+  /* Core Surfaces: Warm Artisanal Cream & Rich Patisserie Pastels */
   --bg-ivory: #FFF8EE;
   --bg-butter: #FFE9A8;
   --bg-blush: #FFDCE8;

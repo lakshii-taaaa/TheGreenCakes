@@ -1,5 +1,5 @@
 /**
- * THE GREEN CAKES — PERSISTENT ORDER BASKET & WHATSAPP FORMATTER
+ * THE GREEN CAKES: PERSISTENT ORDER BASKET & WHATSAPP FORMATTER
  */
 (function (global) {
   'use strict';
@@ -125,7 +125,7 @@
           item.name +
           ' (' +
           item.size +
-          (item.flavour ? ' — ' + item.flavour : '') +
+          (item.flavour ? ', ' + item.flavour : '') +
           ') × ' +
           item.qty +
           ' = ' +
@@ -184,6 +184,8 @@
     const backdrop = document.getElementById('basketBackdrop');
     const drawer = document.getElementById('basketDrawer');
     if (backdrop && drawer) {
+      backdrop.hidden = false;
+      drawer.hidden = false;
       backdrop.classList.add('is-open');
       drawer.classList.add('is-open');
       TGC.renderBasketUI();
@@ -196,6 +198,8 @@
     if (backdrop && drawer) {
       backdrop.classList.remove('is-open');
       drawer.classList.remove('is-open');
+      backdrop.hidden = true;
+      drawer.hidden = true;
     }
   };
 

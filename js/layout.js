@@ -1,5 +1,5 @@
 /**
- * THE GREEN CAKES — SHARED FLOATING HEADER, DRAWER, ORDER TICKET, JOURNAL & FOOTER
+ * THE GREEN CAKES: SHARED FLOATING HEADER, DRAWER, ORDER TICKET, JOURNAL & FOOTER
  */
 (function (global) {
   'use strict';
@@ -89,10 +89,11 @@
 
     document.body.prepend(header);
 
-    // Mobile Menu Drawer
+    // Mobile Menu Drawer (hidden by default until toggle is clicked)
     const mobileMenu = document.createElement('div');
     mobileMenu.className = 'mobile-menu';
     mobileMenu.id = 'mobileMenu';
+    mobileMenu.hidden = true;
     mobileMenu.setAttribute('aria-hidden', 'true');
     const mobileLinks = NAV_ITEMS.concat([{ href: 'order.html', label: 'Order Counter & Receipt' }])
       .map(function (item) {
@@ -109,15 +110,17 @@
       '</div>';
     document.body.appendChild(mobileMenu);
 
-    // Basket Slide-over Drawer
+    // Basket Slide-over Drawer (hidden by default until basket toggle is clicked)
     const backdrop = document.createElement('div');
     backdrop.className = 'basket-backdrop';
     backdrop.id = 'basketBackdrop';
+    backdrop.hidden = true;
     document.body.appendChild(backdrop);
 
     const drawer = document.createElement('aside');
     drawer.className = 'basket-drawer';
     drawer.id = 'basketDrawer';
+    drawer.hidden = true;
     drawer.setAttribute('aria-label', 'Order Basket');
     drawer.innerHTML =
       '<div class="basket-drawer__head">' +
@@ -171,12 +174,21 @@
     });
 
     document.getElementById('mobileMenuOpen').addEventListener('click', function () {
+      mobileMenu.hidden = false;
       mobileMenu.classList.add('is-open');
       mobileMenu.setAttribute('aria-hidden', 'false');
     });
     document.getElementById('mobileMenuClose').addEventListener('click', function () {
       mobileMenu.classList.remove('is-open');
+      mobileMenu.hidden = true;
       mobileMenu.setAttribute('aria-hidden', 'true');
+    });
+    mobileMenu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        mobileMenu.classList.remove('is-open');
+        mobileMenu.hidden = true;
+        mobileMenu.setAttribute('aria-hidden', 'true');
+      }
     });
 
     document.getElementById('navLogoTrigger').addEventListener('click', function (e) {

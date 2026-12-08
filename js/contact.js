@@ -1,5 +1,5 @@
 /**
- * THE GREEN CAKES — CONTACT & PICKUP INTERACTIONS
+ * THE GREEN CAKES: CONTACT & PICKUP INTERACTIONS
  */
 (function (global) {
   'use strict';

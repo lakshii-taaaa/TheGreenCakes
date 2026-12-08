@@ -1,5 +1,5 @@
 /**
- * THE GREEN CAKES — ORDER COUNTER, WHATSAPP CHECKOUT & THE LITTLE RECEIPT PRINTER
+ * THE GREEN CAKES: ORDER COUNTER, WHATSAPP CHECKOUT & THE LITTLE RECEIPT PRINTER
  */
 (function (global) {
   'use strict';
@@ -209,7 +209,7 @@
         doc.save('The-Green-Cakes-Receipt-' + currentOrderRef + '.pdf');
         TGC.showToast('Downloaded Sweet Receipt PDF!');
       } else {
-        TGC.showToast('Opening print dialog — choose "Save as PDF"!');
+        TGC.showToast('Opening print dialog. Choose "Save as PDF"!');
         window.print();
       }
     }

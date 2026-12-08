@@ -1,5 +1,5 @@
 /**
- * THE GREEN CAKES — LOVE LETTER ARCHIVE (GENUINE CUSTOMER REVIEWS)
+ * THE GREEN CAKES: LOVE LETTER ARCHIVE (GENUINE CUSTOMER REVIEWS)
  */
 (function (global) {
   'use strict';
@@ -140,7 +140,7 @@
         const cap = document.getElementById('screenshotModalCap');
         if (modal && img) {
           img.src = shotBtn.getAttribute('data-view-screenshot');
-          cap.textContent = 'Original WhatsApp feedback screenshot — ' + shotBtn.getAttribute('data-shot-name');
+          cap.textContent = 'Original WhatsApp feedback screenshot: ' + shotBtn.getAttribute('data-shot-name');
           modal.classList.add('is-open');
         }
       }

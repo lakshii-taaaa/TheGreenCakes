@@ -1,5 +1,5 @@
 /**
- * THE GREEN CAKES — CUSTOM CAKE DESIGN STUDIO
+ * THE GREEN CAKES: CUSTOM CAKE DESIGN STUDIO
  * 10-step interactive customizer, live SVG cake preview, inspo photo upload & WhatsApp quotation
  */
 (function (global) {

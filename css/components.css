@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE GREEN CAKES — SHARED COMPONENTS
+   THE GREEN CAKES: SHARED COMPONENTS
    Loader, Floating Nav, Custom Cursor, Order Ticket, Basket Drawer, Footer
    ========================================================================== */
 
@@ -402,22 +402,24 @@
   display: none;
 }
 
-/* Mobile Nav Drawer */
+/* Mobile Nav Drawer (strictly hidden until hamburger toggle is clicked) */
 .mobile-menu {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 950;
   background: var(--bg-ivory);
   padding: 88px 24px 32px;
-  display: flex;
+  display: none;
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
-  transform: translateY(-105%);
-  transition: transform 0.35s var(--ease-spring);
+  overflow-y: auto;
 }
 .mobile-menu.is-open {
-  transform: translateY(0);
+  display: flex;
 }
 .mobile-menu__links {
   list-style: none;
@@ -450,17 +452,17 @@
 /* 3. Basket Slide-Over Drawer & Floating Order Ticket */
 .basket-backdrop {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 1100;
   background: rgba(20, 12, 8, 0.48);
   backdrop-filter: blur(4px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
+  display: none;
 }
 .basket-backdrop.is-open {
-  opacity: 1;
-  visibility: visible;
+  display: block;
 }
 
 .basket-drawer {
@@ -473,13 +475,11 @@
   background: var(--bg-paper);
   border-left: 1px solid var(--border-soft);
   box-shadow: var(--shadow-float);
-  display: flex;
+  display: none;
   flex-direction: column;
-  transform: translateX(104%);
-  transition: transform 0.35s var(--ease-spring);
 }
 .basket-drawer.is-open {
-  transform: translateX(0);
+  display: flex;
 }
 
 .basket-drawer__head {

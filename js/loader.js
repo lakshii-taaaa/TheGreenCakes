@@ -1,5 +1,5 @@
 /**
- * THE GREEN CAKES — OPENING SCREEN: THE SELF-ASSEMBLING CAKE
+ * THE GREEN CAKES: OPENING SCREEN, THE SELF-ASSEMBLING CAKE
  * Runs smoothly on first landing per session (or when replayed manually),
  * with reduced-motion fallback, Skip button, and zero artificial lag on return visits.
  */

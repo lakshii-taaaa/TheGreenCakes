@@ -1,5 +1,5 @@
 /**
- * THE GREEN CAKES — INDIVIDUAL PRODUCT DETAILS PAGE
+ * THE GREEN CAKES: INDIVIDUAL PRODUCT DETAILS PAGE
  */
 (function (global) {
   'use strict';
@@ -17,7 +17,7 @@
         return p.id === id;
       }) || TGC.PRODUCTS[0];
 
-    document.title = product.name + ' (100% Eggless) — The Green Cakes';
+    document.title = product.name + ' (100% Eggless) | The Green Cakes';
 
     let selectedFlavour = product.defaultFlavour || product.flavours[0] || '';
     let qty = 1;

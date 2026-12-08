@@ -1,5 +1,5 @@
 /**
- * THE GREEN CAKES — WHIMSICAL INTERACTION SYSTEM
+ * THE GREEN CAKES: WHIMSICAL INTERACTION SYSTEM
  * Desktop custom cursor, spring-like draggable objects, parallax, scroll reveal,
  * 3D Pinterest celebration stickers, corner sugar sprinkles & torn paper scraps
  */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE GREEN CAKES — PAGE LAYOUTS & SIGNATURE INTERACTIVE FEATURES
+   THE GREEN CAKES: PAGE LAYOUTS & SIGNATURE INTERACTIVE FEATURES
    Hero, Bakery Window, Interactive Cake Stand, Menu, Custom Studio,
    Love Letters, Scrapbook About, Contact Map, Little Receipt Printer
    ========================================================================== */
@@ -23,7 +23,7 @@
 }
 
 /* ==========================================================================
-   HOME HERO — INTERACTIVE EDITORIAL PATISSERIE
+   HOME HERO: INTERACTIVE EDITORIAL PATISSERIE
    ========================================================================== */
 .hero-patisserie {
   padding: calc(var(--nav-height) + 34px) 0 72px;
@@ -361,7 +361,7 @@
 }
 
 /* ==========================================================================
-   SIGNATURE FEATURE — THE INTERACTIVE CAKE STAND
+   SIGNATURE FEATURE: THE INTERACTIVE CAKE STAND
    ========================================================================== */
 .cakestand-section {
   background: linear-gradient(180deg, var(--bg-blush) 0%, var(--bg-ivory) 100%);
@@ -538,7 +538,7 @@
 }
 
 /* ==========================================================================
-   MENU CATALOGUE — VARIED EDITORIAL LAYOUTS
+   MENU CATALOGUE: VARIED EDITORIAL LAYOUTS
    ========================================================================== */
 .menu-toolbar {
   display: flex;
@@ -947,7 +947,7 @@
 }
 
 /* ==========================================================================
-   CUSTOMER REVIEWS — THE LOVE LETTER ARCHIVE
+   CUSTOMER REVIEWS: THE LOVE LETTER ARCHIVE
    ========================================================================== */
 .letters-tabletop {
   background:
@@ -1023,7 +1023,7 @@
 }
 
 /* ==========================================================================
-   ABOUT US — FOUNDERS' SCRAPBOOK & HORIZONTAL TIMELINE
+   ABOUT US: FOUNDERS' SCRAPBOOK & HORIZONTAL TIMELINE
    ========================================================================== */
 .scrapbook-chapter {
   display: grid;

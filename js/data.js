@@ -1,5 +1,5 @@
 /**
- * THE GREEN CAKES — CENTRALIZED BRAND, CATALOGUE, REVIEWS & CONFIG DATA
+ * THE GREEN CAKES: CENTRALIZED BRAND, CATALOGUE, REVIEWS & CONFIG DATA
  * ---------------------------------------------------------------------
  * Edit this single file to update prices, products, flavours, photos,
  * business timings, WhatsApp number, or customer reviews without
@@ -42,12 +42,12 @@
       {
         name: 'Ritu Tiwari',
         role: 'Founder & Head Baker',
-        bio: 'The Green Cakes is entirely Mumma’s craft — Mrs. Ritu Tiwari. Everyone already loved the taste of her hands; we just needed to share it beyond home.'
+        bio: 'The Green Cakes is entirely Mumma’s craft (Mrs. Ritu Tiwari). Everyone already loved the taste of her hands; we just needed to share it beyond home.'
       },
       {
         name: 'Ananya Tiwari',
         role: 'Co-Founder & Manager',
-        bio: 'Handles Instagram, customer conversations, order coordination, and every pickup & delivery with warmth — turning a mother-daughter passion into Kanpur’s favourite eggless cloud bakery.'
+        bio: 'Handles Instagram, customer conversations, order coordination, and every pickup & delivery with warmth, turning a mother-daughter passion into Kanpur’s favourite eggless cloud bakery.'
       }
     ]
   };
@@ -67,7 +67,7 @@
   ];
 
   /**
-   * CENTRAL PRODUCT CATALOGUE — SOURCE OF TRUTH FOR ALL PRICES
+   * CENTRAL PRODUCT CATALOGUE: SOURCE OF TRUTH FOR ALL PRICES
    * Exact prices provided by The Green Cakes. All items are 100% Eggless.
    */
   TGC.PRODUCTS = [
@@ -86,7 +86,7 @@
       availability: 'Freshly baked to order',
       shortNote: 'Our signature lunchbox-sized sweet surprise in your choice of flavour.',
       description:
-        'A charming, personal-sized 100% eggless cake tucked inside our keepsake bento box. Ideal for birthdays, little apologies, inside jokes, and spontaneous "ohh shit" celebrations — available in all seven bakery flavours.',
+        'A charming, personal-sized 100% eggless cake tucked inside our keepsake bento box. Ideal for birthdays, little apologies, inside jokes, and spontaneous "ohh shit" celebrations, available in all seven bakery flavours.',
       ingredients: [
         '100% Eggless vanilla or cocoa sponge (refined wheat flour, sugar, milk solids, vegetable oil, baking powder)',
         'Freshly whipped cream frosting',
@@ -108,7 +108,7 @@
         'assets/images/IMG-20260901-WA0038.jpg'
       ],
       journalStory:
-        'Born for intimate Kanpur celebrations — from hostel midnight surprises to best-friend inside jokes, piped by hand in our cloud kitchen.'
+        'Born for intimate Kanpur celebrations, from hostel midnight surprises to best-friend inside jokes, piped by hand in our cloud kitchen.'
     },
     {
       id: 'chocolate-cake',
@@ -125,7 +125,7 @@
       availability: 'Freshly baked to order',
       shortNote: 'Soft, moist cocoa sponge layered with light, dreamy chocolate cream.',
       description:
-        'Our crowd-pleasing ½ kg 100% eggless chocolate cake — tender cocoa sponge baked fresh after you order, layered with silky chocolate whipped cream that never feels heavy.',
+        'Our crowd-pleasing ½ kg 100% eggless chocolate cake: tender cocoa sponge baked fresh after you order, layered with silky chocolate whipped cream that never feels heavy.',
       ingredients: [
         'Refined wheat flour, rich cocoa powder, sugar, milk, butter/vegetable oil, baking powder & baking soda',
         'Whipped chocolate cream frosting',
@@ -140,7 +140,7 @@
         'assets/images/IMG_20260629_194807.png'
       ],
       journalStory:
-        'Mrs. Ritu Tiwari’s signature home-style cocoa sponge — the recipe that convinced sceptical egg-cake lovers on the very first bite.'
+        'Mrs. Ritu Tiwari’s signature home-style cocoa sponge, the recipe that convinced sceptical egg-cake lovers on the very first bite.'
     },
     {
       id: 'chocolate-truffle-cake',
@@ -189,7 +189,7 @@
       availability: 'Freshly baked to order',
       shortNote: 'Fluffy vanilla sponge layered with bright pineapple compote and cloud cream.',
       description:
-        'A timeless nostalgic ½ kg 100% eggless Pineapple Cake — feather-light vanilla sponge soaked in gentle pineapple syrup and finished with airy cream.',
+        'A timeless nostalgic ½ kg 100% eggless Pineapple Cake: feather-light vanilla sponge soaked in gentle pineapple syrup and finished with airy cream.',
       ingredients: [
         'Eggless vanilla sponge (refined wheat flour, sugar, milk, vegetable oil, vanilla essence)',
         'Sweet pineapple fruit compote & syrup',
@@ -204,7 +204,7 @@
         'assets/images/IMG-20261124-WA0032.jpg'
       ],
       journalStory:
-        'Bright, sunny, and never overly sweet — baked fresh so the sponge stays pillowy from first slice to last crumb.'
+        'Bright, sunny, and never overly sweet, baked fresh so the sponge stays pillowy from first slice to last crumb.'
     },
     {
       id: 'blueberry-cake',
@@ -236,7 +236,7 @@
         'assets/images/IMG_20260817_194724.png'
       ],
       journalStory:
-        'Gentle tartness meets cloud-soft cream — a favourite for pastel floral aesthetics and afternoon tea.'
+        'Gentle tartness meets cloud-soft cream; a favourite for pastel floral aesthetics and afternoon tea.'
     },
     {
       id: 'strawberry-cake',
@@ -268,7 +268,7 @@
         'assets/images/IMG_20261029_144238.png'
       ],
       journalStory:
-        'Inspired by sunny pink patisserie boxes and celebratory ribbons — pure berry sweetness without a trace of egg.'
+        'Inspired by sunny pink patisserie boxes and celebratory ribbons; pure berry sweetness without a trace of egg.'
     },
     {
       id: 'butterscotch-cake',
@@ -317,7 +317,7 @@
       availability: 'Freshly baked to order',
       shortNote: 'Chocolate sponge, snow-white whipped cream, cherry compote & dark curls.',
       description:
-        'The beloved evergreen ½ kg 100% eggless Black Forest Cake — airy cocoa layers brushed with cherry syrup, fresh whipped cream, cherries, and dark chocolate flakes.',
+        'The beloved evergreen ½ kg 100% eggless Black Forest Cake: airy cocoa layers brushed with cherry syrup, fresh whipped cream, cherries, and dark chocolate flakes.',
       ingredients: [
         'Eggless chocolate sponge (refined wheat flour, cocoa, sugar, milk, vegetable oil)',
         'Snow-white whipped cream & sweet cherry filling',
@@ -332,14 +332,14 @@
         'assets/images/IMG_20260629_194807.png'
       ],
       journalStory:
-        'Cherry-bright and cloud-light — proof that classic bakery nostalgia tastes even purer when baked 100% eggless.'
+        'Cherry-bright and cloud-light: proof that classic bakery nostalgia tastes even purer when baked 100% eggless.'
     }
   ];
 
   /**
    * Real photographs of bespoke & custom creations baked by The Green Cakes.
    * Shown in showcases and linked directly to the Custom Cake Studio.
-   * (No invented pricing — quotes are confirmed personally by The Green Cakes team.)
+   * (No invented pricing; quotes are confirmed personally by The Green Cakes team.)
    */
   TGC.CUSTOM_SHOWCASE = [
     {
@@ -658,7 +658,7 @@
       marginNote: 'Oval Rose Bouquet',
       preview: 'I would give the cake a rating of 100 out of 100.✨✨✨🥳🥳thankuuu so much🥳🥳✨🥺🥺',
       verbatimQuotes: [
-        'This cake turned out great—it’s exactly as I had described—and it was super tasty! Thank you so much. 🌷🥳🥳🥳✨✨🫂🫂',
+        'This cake turned out great, it’s exactly as I had described, and it was super tasty! Thank you so much. 🌷🥳🥳🥳✨✨🫂🫂',
         'I would give the cake a rating of 100 out of 100.✨✨✨🥳🥳thankuuu so much🥳🥳✨🥺🥺'
       ],
       ratingLabel: '100 out of 100 (customer quote)',

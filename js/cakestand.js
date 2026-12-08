@@ -1,5 +1,5 @@
 /**
- * THE GREEN CAKES — SIGNATURE INTERACTIVE CAKE STAND
+ * THE GREEN CAKES: SIGNATURE INTERACTIVE CAKE STAND
  * Updates cake photo, name, description, price, ingredients, allergens,
  * flavour selector, quantity, and Add to Order in sync. Supports touch swipe.
  */
@@ -115,7 +115,7 @@
       setTimeout(
         function () {
           cakeImg.src = p.image;
-          cakeImg.alt = p.name + ' — 100% eggless cake by The Green Cakes';
+          cakeImg.alt = p.name + ': 100% eggless cake by The Green Cakes';
           catEl.textContent = p.categoryLabel + ' · 100% Eggless';
           nameEl.textContent = p.name;
           descEl.textContent = p.description;

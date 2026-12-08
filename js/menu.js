@@ -1,5 +1,5 @@
 /**
- * THE GREEN CAKES — MENU & DESSERT CATALOGUE INTERACTIVITY
+ * THE GREEN CAKES: MENU & DESSERT CATALOGUE INTERACTIVITY
  * Category filtering, live search, Bento flavour picker, and Add to Order
  */
 (function (global) {
